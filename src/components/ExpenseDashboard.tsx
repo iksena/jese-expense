@@ -12,11 +12,11 @@ import { Fragment, useCallback, useEffect, useMemo, useState, useTransition } fr
 // --- Helper Functions ---
 const formatCurrency = (amount: number, currency: Currency): string => {
   if (currency === 'IDR') {
-    return new Intl.NumberFormat('id-ID', { 
-      style: 'currency', 
-      currency: 'IDR', 
-      maximumFractionDigits: 0 
-    }).format(amount);
+    return new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      maximumFractionDigits: 0
+    }).format(amount).replace(/\s/g, '');
   }
   return new Intl.NumberFormat('en-AU', { 
     style: 'currency', 
